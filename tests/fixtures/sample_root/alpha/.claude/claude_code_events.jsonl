@@ -1,0 +1,15 @@
+{"type": "user_prompt_submit", "timestamp": "2026-08-01T10:00:02Z", "foreman_session": true, "session_id": "a1", "prompt": "Implement all technical tasks for Milestone 1.\n\nThis invocation is Phase 1 (Implement) of the protocol.\n"}
+{"type": "tool_use", "tool_name": "Read", "timestamp": "2026-08-01T10:00:10Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t1", "tool_input": {"file_path": "README.md"}}
+{"type": "tool_result", "tool_name": "Read", "is_error": false, "timestamp": "2026-08-01T10:00:12Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t1"}
+{"type": "tool_use", "tool_name": "Bash", "timestamp": "2026-08-01T10:00:20Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t2", "tool_input": {"command": ".venv/bin/pytest"}, "writes": []}
+{"type": "tool_result", "tool_name": "Bash", "is_error": false, "timestamp": "2026-08-01T10:00:50Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t2"}
+{"type": "tool_use", "tool_name": "Edit", "timestamp": "2026-08-01T10:00:55Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t3", "tool_input": {"file_path": "app.py"}}
+{"type": "tool_result", "tool_name": "Edit", "is_error": true, "timestamp": "2026-08-01T10:00:56Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t3"}
+{"type": "tool_use", "tool_name": "Bash", "timestamp": "2026-08-01T10:01:00Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t4", "tool_input": {"command": "touch <b>.txt"}, "writes": ["/build/<b>.txt", "/build/notes & more.md"]}
+{"type": "tool_result", "tool_name": "Bash", "is_error": false, "timestamp": "2026-08-01T10:01:01Z", "foreman_session": true, "session_id": "a1", "tool_use_id": "t4"}
+{"type": "tool_use", "tool_name": "Grep", "timestamp": "2026-08-01T10:01:10Z", "foreman_session": false, "session_id": "other", "tool_use_id": "t5", "tool_input": {"pattern": "x"}}
+{"type": "stop", "timestamp": "2026-08-01T10:01:50Z", "foreman_session": true, "session_id": "a1"}
+{"type": "user_prompt_submit", "timestamp": "2026-08-01T10:02:00Z", "foreman_session": true, "session_id": "a2", "prompt": "Finalize your work.\n\nThis invocation is Phase 2 (Retrospective) of the protocol.\n"}
+{"type": "tool_use", "tool_name": "Write", "timestamp": "2026-08-01T10:02:10Z", "foreman_session": true, "session_id": "a2", "tool_use_id": "t6", "tool_input": {"file_path": ".ai/RETROSPECTIVE.md"}}
+{"type": "tool_result", "tool_name": "Write", "is_error": false, "timestamp": "2026-08-01T10:02:15Z", "foreman_session": true, "session_id": "a2", "tool_use_id": "t6"}
+{"type": "stop", "timestamp": "2026-08-01T10:03:00Z", "foreman_session": true, "session_id": "a2"}

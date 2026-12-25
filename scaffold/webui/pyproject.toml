@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlwebui"
+version = "0.1.0"
+description = "A read-only web UI, served on localhost, for monitoring Directive Loop builds"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "deltatui @ git+https://github.com/deltafoundry-ai/deltatui.git@v0.3.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-timeout>=2.0",
+]
+
+[project.scripts]
+dlwebui = "dlwebui.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dlwebui*"]
+
+[tool.setuptools.package-data]
+dlwebui = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--timeout=20"

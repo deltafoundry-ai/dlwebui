@@ -1,0 +1,164 @@
+/* dlwebui: one stylesheet, light and dark, no other file loaded. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1f24;
+  --muted: #5b6573;
+  --line: #d0d7de;
+  --head-bg: #eef1f4;
+  --select-bg: #cfe3ff;
+  --select-line: #0b5fd6;
+  --open-fg: #8a5a00;
+  --error-fg: #b3261e;
+  --error-bg: #fdeceb;
+  --message-fg: #5b6573;
+  --notice-bg: #b3261e;
+  --notice-fg: #ffffff;
+  --head-height: 2.25rem;
+  --notice-height: 2.5rem;
+  /* Room that a selected row keeps clear of the sticky header and the notice. */
+  scroll-padding-top: calc(var(--head-height) + 0.5rem);
+  scroll-padding-bottom: calc(var(--notice-height) + 0.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181d;
+    --fg: #e6e9ed;
+    --muted: #9aa5b1;
+    --line: #333b45;
+    --head-bg: #1f262e;
+    --select-bg: #1c3a63;
+    --select-line: #6cb0ff;
+    --open-fg: #f0b84a;
+    --error-fg: #ff8a80;
+    --error-bg: #3a1f1d;
+    --message-fg: #9aa5b1;
+    --notice-bg: #8c1d18;
+    --notice-fg: #ffffff;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  margin: 0;
+  /* Always leave the notice's height free below the last row. */
+  padding: 0 1rem calc(var(--notice-height) + 0.5rem);
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+header {
+  padding: 0.75rem 0 0.5rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+nav a {
+  margin-right: 1rem;
+}
+
+a {
+  color: var(--select-line);
+}
+
+#keys {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+#notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  height: var(--notice-height);
+  margin: 0;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--notice-bg);
+  color: var(--notice-fg);
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  height: var(--head-height);
+  padding: 0 0.5rem;
+  background: var(--head-bg);
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+tbody tr,
+tbody a {
+  scroll-margin-top: calc(var(--head-height) + 0.5rem);
+  scroll-margin-bottom: calc(var(--notice-height) + 0.5rem);
+}
+
+tr.open td {
+  color: var(--open-fg);
+  font-style: italic;
+}
+
+tr.error td {
+  color: var(--error-fg);
+  background: var(--error-bg);
+}
+
+tr.message td {
+  color: var(--message-fg);
+  text-align: center;
+}
+
+/* The selected build is the row whose link has the focus. */
+tbody tr:focus-within td {
+  background: var(--select-bg);
+}
+
+tbody tr:focus-within td:first-child {
+  box-shadow: inset 4px 0 0 var(--select-line);
+}
+
+tbody a:focus {
+  outline: none;
+  font-weight: bold;
+}
